@@ -1,5 +1,7 @@
+
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { FlutterFcmBridgeService } from './bridge';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +11,10 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected title = 'web-bridge';
+
+  constructor(private bridge: FlutterFcmBridgeService) {}
+
+  requestToken() {
+    this.bridge.requestFCMToken();
+  }
 }
